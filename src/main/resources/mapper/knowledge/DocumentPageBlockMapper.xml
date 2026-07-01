@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.knowledge.mapper.DocumentPageBlockMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.knowledge.entity.DocumentPageBlock">
+        <id column="id" property="id"/>
+        <result column="page_id" property="pageId"/>
+        <result column="block_type" property="blockType"/>
+        <result column="block_text" property="blockText"/>
+        <result column="bbox" property="bbox"/>
+        <result column="polygon" property="polygon"/>
+        <result column="confidence" property="confidence"/>
+        <result column="sort_no" property="sortNo"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, page_id, block_type, block_text, bbox, polygon, confidence, sort_no, created_at
+    </sql>
+
+</mapper>

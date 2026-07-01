@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.search.mapper.SearchHitLocationMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.search.entity.SearchHitLocation">
+        <id column="id" property="id"/>
+        <result column="search_result_id" property="searchResultId"/>
+        <result column="chunk_id" property="chunkId"/>
+        <result column="page_no" property="pageNo"/>
+        <result column="locate_text" property="locateText"/>
+        <result column="x" property="x"/>
+        <result column="y" property="y"/>
+        <result column="width" property="width"/>
+        <result column="height" property="height"/>
+        <result column="score" property="score"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, search_result_id, chunk_id, page_no, locate_text, x, y, width, height, score
+    </sql>
+
+</mapper>

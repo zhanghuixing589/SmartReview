@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.search.mapper.SearchResultMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.search.entity.SearchResult">
+        <id column="id" property="id"/>
+        <result column="task_id" property="taskId"/>
+        <result column="knowledge_item_id" property="knowledgeItemId"/>
+        <result column="relevance_score" property="relevanceScore"/>
+        <result column="rank_no" property="rankNo"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, task_id, knowledge_item_id, relevance_score, rank_no, created_at
+    </sql>
+
+</mapper>

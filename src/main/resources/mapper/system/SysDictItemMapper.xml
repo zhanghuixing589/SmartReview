@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.system.mapper.SysDictItemMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.system.entity.SysDictItem">
+        <id column="id" property="id"/>
+        <result column="dict_type_id" property="dictTypeId"/>
+        <result column="item_code" property="itemCode"/>
+        <result column="item_name" property="itemName"/>
+        <result column="item_value" property="itemValue"/>
+        <result column="sort_no" property="sortNo"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, dict_type_id, item_code, item_name, item_value, sort_no, status, remark, created_at, updated_at
+    </sql>
+
+</mapper>

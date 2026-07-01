@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.knowledge.mapper.ChunkEmbeddingMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.knowledge.entity.ChunkEmbedding">
+        <id column="id" property="id"/>
+        <result column="chunk_id" property="chunkId"/>
+        <result column="embedding_model" property="embeddingModel"/>
+        <result column="embedding_version" property="embeddingVersion"/>
+        <result column="vector_store" property="vectorStore"/>
+        <result column="vector_id" property="vectorId"/>
+        <result column="dimension" property="dimension"/>
+        <result column="content_hash" property="contentHash"/>
+        <result column="indexed_status" property="indexedStatus"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, chunk_id, embedding_model, embedding_version, vector_store, vector_id, dimension, content_hash, indexed_status, created_at
+    </sql>
+
+</mapper>

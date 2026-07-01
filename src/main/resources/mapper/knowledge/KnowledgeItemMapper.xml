@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.knowledge.mapper.KnowledgeItemMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.knowledge.entity.KnowledgeItem">
+        <id column="id" property="id"/>
+        <result column="file_id" property="fileId"/>
+        <result column="knowledge_type" property="knowledgeType"/>
+        <result column="title" property="title"/>
+        <result column="drawing_code" property="drawingCode"/>
+        <result column="drawing_name" property="drawingName"/>
+        <result column="project_name" property="projectName"/>
+        <result column="contract_no" property="contractNo"/>
+        <result column="version" property="version"/>
+        <result column="publish_date" property="publishDate"/>
+        <result column="professional_code" property="professionalCode"/>
+        <result column="discipline_name" property="disciplineName"/>
+        <result column="system_code" property="systemCode"/>
+        <result column="system_source" property="systemSource"/>
+        <result column="author" property="author"/>
+        <result column="keywords" property="keywords"/>
+        <result column="summary" property="summary"/>
+        <result column="effective_status" property="effectiveStatus"/>
+        <result column="effective_date" property="effectiveDate"/>
+        <result column="expire_date" property="expireDate"/>
+        <result column="review_status" property="reviewStatus"/>
+        <result column="status" property="status"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, file_id, knowledge_type, title, drawing_code, drawing_name,
+        project_name, contract_no, version, publish_date, professional_code,
+        discipline_name, system_code, system_source, author, keywords, summary,
+        effective_status, effective_date, expire_date, review_status, status,
+        created_by, created_at, updated_at
+    </sql>
+
+</mapper>

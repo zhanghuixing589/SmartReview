@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/smart_review
+    username: postgres
+    password: 123456
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+  ai:
+    deepseek:
+      api-key: ${AI_API_KEY:test-deepseek-api-key}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.2
+
+minio:
+  endpoint: http://localhost:19000
+  access-key: minioadmin
+  secret-key: minioadmin
+
+  bucket-name: smart-review
+
+  auto-create-bucket: true

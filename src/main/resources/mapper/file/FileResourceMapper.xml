@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.file.mapper.FileResourceMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.file.entity.FileResource">
+        <id column="id" property="id"/>
+        <result column="original_name" property="originalName"/>
+        <result column="file_name" property="fileName"/>
+        <result column="file_ext" property="fileExt"/>
+        <result column="file_size" property="fileSize"/>
+        <result column="storage_url" property="storageUrl"/>
+        <result column="file_md5" property="fileMd5"/>
+        <result column="source_type" property="sourceType"/>
+        <result column="security_level" property="securityLevel"/>
+        <result column="version_no" property="versionNo"/>
+        <result column="parent_file_id" property="parentFileId"/>
+        <result column="upload_status" property="uploadStatus"/>
+        <result column="upload_progress" property="uploadProgress"/>
+        <result column="parse_status" property="parseStatus"/>
+        <result column="fail_reason" property="failReason"/>
+        <result column="uploaded_by" property="uploadedBy"/>
+        <result column="deleted_flag" property="deletedFlag"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, original_name, file_name, file_ext, file_size, storage_url, file_md5,
+        source_type, security_level, version_no, parent_file_id,
+        upload_status, upload_progress, parse_status, fail_reason, uploaded_by,
+        deleted_flag, created_at, updated_at
+    </sql>
+
+</mapper>

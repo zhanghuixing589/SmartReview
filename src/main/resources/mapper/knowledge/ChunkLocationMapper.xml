@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.knowledge.mapper.ChunkLocationMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.knowledge.entity.ChunkLocation">
+        <id column="id" property="id"/>
+        <result column="chunk_id" property="chunkId"/>
+        <result column="page_no" property="pageNo"/>
+        <result column="x" property="x"/>
+        <result column="y" property="y"/>
+        <result column="width" property="width"/>
+        <result column="height" property="height"/>
+        <result column="locate_text" property="locateText"/>
+        <result column="coordinate_system" property="coordinateSystem"/>
+        <result column="page_width" property="pageWidth"/>
+        <result column="page_height" property="pageHeight"/>
+        <result column="polygon" property="polygon"/>
+        <result column="bbox_source" property="bboxSource"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, chunk_id, page_no, x, y, width, height, locate_text, coordinate_system, page_width, page_height, polygon, bbox_source
+    </sql>
+
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.review.mapper.ReviewEvidenceLocationMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.review.entity.ReviewEvidenceLocation">
+        <id column="id" property="id"/>
+        <result column="issue_id" property="issueId"/>
+        <result column="file_id" property="fileId"/>
+        <result column="evidence_role" property="evidenceRole"/>
+        <result column="page_no" property="pageNo"/>
+        <result column="locate_text" property="locateText"/>
+        <result column="bbox" property="bbox"/>
+        <result column="confidence_score" property="confidenceScore"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, issue_id, file_id, evidence_role, page_no, locate_text, bbox, confidence_score, created_at
+    </sql>
+
+</mapper>

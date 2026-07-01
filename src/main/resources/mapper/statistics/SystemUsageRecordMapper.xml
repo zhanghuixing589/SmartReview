@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.statistics.mapper.SystemUsageRecordMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.statistics.entity.SystemUsageRecord">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="module_code" property="moduleCode"/>
+        <result column="action_code" property="actionCode"/>
+        <result column="task_type" property="taskType"/>
+        <result column="model_name" property="modelName"/>
+        <result column="token_input" property="tokenInput"/>
+        <result column="token_output" property="tokenOutput"/>
+        <result column="cost_amount" property="costAmount"/>
+        <result column="success_flag" property="successFlag"/>
+        <result column="duration_ms" property="durationMs"/>
+        <result column="occurred_at" property="occurredAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, module_code, action_code, task_type, model_name, token_input, token_output, cost_amount, success_flag, duration_ms, occurred_at
+    </sql>
+
+</mapper>

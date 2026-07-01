@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.review.mapper.DocReviewTaskMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.review.entity.DocReviewTask">
+        <id column="id" property="id"/>
+        <result column="task_id" property="taskId"/>
+        <result column="review_type" property="reviewType"/>
+        <result column="basis_file_id" property="basisFileId"/>
+        <result column="total_count" property="totalCount"/>
+        <result column="finished_count" property="finishedCount"/>
+        <result column="passed_count" property="passedCount"/>
+        <result column="failed_count" property="failedCount"/>
+        <result column="warning_count" property="warningCount"/>
+        <result column="accuracy_rate" property="accuracyRate"/>
+        <result column="report_file_id" property="reportFileId"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, task_id, review_type, basis_file_id, total_count, finished_count, passed_count, failed_count, warning_count, accuracy_rate, report_file_id, created_at
+    </sql>
+
+</mapper>

@@ -1,0 +1,1 @@
+ALTER TABLE knowledge_item ALTER COLUMN file_id DROP NOT NULL;

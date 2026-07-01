@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-review-platform
+
+  profiles:
+    active: dev
+
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 500MB
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: org.example.smartreview.module.*.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: smart-review-secret-key
+  expire: 86400
+
+task:
+  thread-pool:
+    core-size: 4
+    max-size: 8
+    queue-capacity: 200
+    keep-alive-seconds: 60
+
+knife4j:
+  enable: true

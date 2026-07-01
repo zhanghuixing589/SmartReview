@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.ai.mapper.AiTaskMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.ai.entity.AiTask">
+        <id column="id" property="id"/>
+        <result column="task_no" property="taskNo"/>
+        <result column="task_type" property="taskType"/>
+        <result column="user_id" property="userId"/>
+        <result column="input_text" property="inputText"/>
+        <result column="status" property="status"/>
+        <result column="progress" property="progress"/>
+        <result column="cancel_flag" property="cancelFlag"/>
+        <result column="callback_url" property="callbackUrl"/>
+        <result column="model_provider" property="modelProvider"/>
+        <result column="model_name" property="modelName"/>
+        <result column="prompt_version" property="promptVersion"/>
+        <result column="retry_count" property="retryCount"/>
+        <result column="token_usage" property="tokenUsage"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="duration_ms" property="durationMs"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, task_no, task_type, user_id, input_text, status, progress, cancel_flag, callback_url, model_provider, model_name, prompt_version, retry_count, token_usage, start_time, end_time, duration_ms, error_message, created_at
+    </sql>
+
+</mapper>

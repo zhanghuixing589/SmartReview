@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.smartreview.module.knowledge.mapper.KnowledgeChunkMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.smartreview.module.knowledge.entity.KnowledgeChunk">
+        <id column="id" property="id"/>
+        <result column="knowledge_item_id" property="knowledgeItemId"/>
+        <result column="page_no" property="pageNo"/>
+        <result column="chunk_text" property="chunkText"/>
+        <result column="chunk_summary" property="chunkSummary"/>
+        <result column="chunk_type" property="chunkType"/>
+        <result column="sort_no" property="sortNo"/>
+        <result column="chunk_hash" property="chunkHash"/>
+        <result column="token_count" property="tokenCount"/>
+        <result column="extract_confidence" property="extractConfidence"/>
+        <result column="source_parser" property="sourceParser"/>
+        <result column="indexed_status" property="indexedStatus"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, knowledge_item_id, page_no, chunk_text, chunk_summary, chunk_type, sort_no, chunk_hash, token_count, extract_confidence, source_parser, indexed_status, created_at
+    </sql>
+
+</mapper>
