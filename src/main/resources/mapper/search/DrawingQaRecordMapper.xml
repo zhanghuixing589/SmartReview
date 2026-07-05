@@ -11,13 +11,16 @@
         <result column="knowledge_item_id" property="knowledgeItemId"/>
         <result column="question" property="question"/>
         <result column="answer" property="answer"/>
+        <result column="answer_locations" property="answerLocations"
+                typeHandler="org.example.smartreview.common.mybatis.JsonbStringTypeHandler"/>
+        <result column="error_message" property="errorMessage"/>
         <result column="status" property="status"/>
         <result column="created_by" property="createdBy"/>
         <result column="created_at" property="createdAt"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id, task_id, knowledge_item_id, question, answer, status, created_by, created_at
+        id, task_id, knowledge_item_id, question, answer, answer_locations, error_message, status, created_by, created_at
     </sql>
 
 </mapper>

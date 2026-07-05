@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.smartreview.common.result.Result;
 import org.example.smartreview.common.result.ResultCode;
+import org.example.smartreview.module.system.dto.CurrentUserResponse;
 import org.example.smartreview.module.system.dto.LoginRequest;
 import org.example.smartreview.module.system.dto.LoginResponse;
 import org.example.smartreview.module.system.dto.UserRequest;
@@ -11,7 +12,11 @@ import org.example.smartreview.module.system.entity.SysUser;
 import org.example.smartreview.module.system.service.SysUserService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -30,26 +35,22 @@ public class AuthController {
         return Result.success(userService.register(request));
     }
 
-    /*获取当前登录用户信息*/
     @GetMapping("/me")
-    public Result<SysUser> getCurrentUser(){
+    public Result<CurrentUserResponse> getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()){
+        if (authentication == null || !authentication.isAuthenticated()) {
             return Result.fail(ResultCode.ERROR.getCode(), "用户未登录");
         }
 
         String username = authentication.getName();
-        if (username == null || "anonymousUser".equals(username)){
+        if (username == null || "anonymousUser".equals(username)) {
             return Result.fail(ResultCode.ERROR.getCode(), "用户未登录");
         }
 
-        SysUser user = userService.getUserByUsername(username);
-        if (user == null){
+        CurrentUserResponse user = userService.getCurrentUserProfile(username);
+        if (user == null) {
             return Result.fail(ResultCode.ERROR.getCode(), "用户不存在");
         }
-
-        //脱敏处理，不返回密码
-        user.setPassword(null);
         return Result.success(user);
     }
 }

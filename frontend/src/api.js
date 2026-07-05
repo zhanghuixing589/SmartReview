@@ -28,7 +28,33 @@ http.interceptors.request.use((config) => {
 })
 
 http.interceptors.response.use(
-  (response) => response.data,
+  async (response) => {
+    const payload = response.data
+    if (payload instanceof Blob && payload.type.includes('application/json')) {
+      let errorPayload = null
+      try {
+        errorPayload = JSON.parse(await payload.text())
+      } catch (parseError) {
+        const error = new Error('文件下载失败')
+        error.response = response
+        return Promise.reject(error)
+      }
+      const error = new Error(errorPayload?.message || '文件下载失败')
+      error.response = response
+      error.payload = errorPayload
+      return Promise.reject(error)
+    }
+    if (payload && typeof payload === 'object' && 'code' in payload && payload.code !== 200) {
+      const error = new Error(payload.message || '请求失败')
+      error.response = response
+      error.payload = payload
+      return Promise.reject(error)
+    }
+    if (response.config?.rawResponse) {
+      return response
+    }
+    return payload
+  },
   (error) => {
     if (error.response?.status === 401) {
       tokenStore.clear()
@@ -101,6 +127,9 @@ export const dictApi = {
   createType(data) {
     return http.post('/system/dicts/types', data)
   },
+  createChildType(parentId, data) {
+    return http.post(`/system/dicts/types/${parentId}/children`, data)
+  },
   updateType(id, data) {
     return http.put(`/system/dicts/types/${id}`, data)
   },
@@ -109,6 +138,9 @@ export const dictApi = {
   },
   listItems(dictTypeId) {
     return http.get('/system/dicts/items', { params: { dictTypeId } })
+  },
+  listItemsByTypeCode(dictCode) {
+    return http.get(`/system/dicts/items/by-type/${dictCode}`)
   },
   createItem(data) {
     return http.post('/system/dicts/items', data)
@@ -137,7 +169,70 @@ export const knowledgeApi = {
   uploadFile(id, data) {
     return http.post(`/knowledge/items/${id}/file`, data)
   },
+  exportItems(params) {
+    return http.get('/knowledge/items/export', { params, responseType: 'blob' })
+  },
+  importItems(data) {
+    return http.post('/knowledge/items/import', data)
+  },
+  batchUploadFiles(data, onUploadProgress) {
+    return http.post('/knowledge/items/batch-files', data, { onUploadProgress })
+  },
+  saveBatchUploadedFiles(data) {
+    return http.post('/knowledge/items/batch-files/save', data)
+  },
+  previewFile(id) {
+    return http.get(`/knowledge/items/${id}/preview`, { responseType: 'blob' })
+  },
+  downloadFile(id) {
+    return http.get(`/knowledge/items/${id}/download`, { responseType: 'blob', rawResponse: true })
+  },
   remove(id) {
     return http.delete(`/knowledge/items/${id}`)
+  }
+}
+
+export const drawingSearchApi = {
+  templates() {
+    return http.get('/drawing-search/templates')
+  },
+  professionalTemplates() {
+    return http.get('/drawing-search/professional-templates')
+  },
+  search(data) {
+    return http.post('/drawing-search/search', data)
+  },
+  history(params) {
+    return http.get('/drawing-search/history', { params })
+  },
+  historyResults(taskId) {
+    return http.get(`/drawing-search/history/${taskId}/results`)
+  },
+  favorites() {
+    return http.get('/drawing-search/favorites')
+  },
+  toggleFavorite(knowledgeItemId) {
+    return http.post(`/drawing-search/favorites/${knowledgeItemId}/toggle`)
+  },
+  detail(knowledgeItemId) {
+    return http.get(`/drawing-search/items/${knowledgeItemId}`)
+  },
+  preview(knowledgeItemId) {
+    return http.get(`/knowledge/items/${knowledgeItemId}/preview`, { responseType: 'blob' })
+  },
+  downloadUrl(knowledgeItemId) {
+    return `/api/drawing-search/items/${knowledgeItemId}/download`
+  },
+  download(knowledgeItemId) {
+    return http.get(`/drawing-search/items/${knowledgeItemId}/download`, { responseType: 'blob' })
+  },
+  submitQa(knowledgeItemId, data) {
+    return http.post(`/drawing-search/items/${knowledgeItemId}/qa`, data)
+  },
+  qaHistory(knowledgeItemId) {
+    return http.get(`/drawing-search/items/${knowledgeItemId}/qa/history`)
+  },
+  pollQa(taskId) {
+    return http.get(`/drawing-search/qa/${taskId}`)
   }
 }

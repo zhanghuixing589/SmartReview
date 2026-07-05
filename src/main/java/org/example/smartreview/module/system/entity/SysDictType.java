@@ -10,6 +10,7 @@ import java.time.OffsetDateTime;
 public class SysDictType {
 
     private Long id;
+    private Long parentId;
     private String dictCode;
     private String dictName;
     private Integer status;

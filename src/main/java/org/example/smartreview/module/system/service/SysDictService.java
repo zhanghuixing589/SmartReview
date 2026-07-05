@@ -25,9 +25,17 @@ public class SysDictService extends ServiceImpl<SysDictTypeMapper, SysDictType> 
     private final SysDictItemMapper dictItemMapper;
 
     public PageResult<SysDictType> pageTypes(String keyword, long pageNo, long pageSize) {
+        return pageTypes(keyword, null, null, pageNo, pageSize);
+    }
+
+    public PageResult<SysDictType> pageTypes(String keyword, String dictCode, String dictName, long pageNo, long pageSize) {
         var query = new LambdaQueryWrapper<SysDictType>()
-                .like(StringUtils.hasText(keyword), SysDictType::getDictCode, keyword)
-                .or(StringUtils.hasText(keyword), wrapper -> wrapper.like(SysDictType::getDictName, keyword))
+                .like(StringUtils.hasText(dictCode), SysDictType::getDictCode, dictCode)
+                .like(StringUtils.hasText(dictName), SysDictType::getDictName, dictName)
+                .and(StringUtils.hasText(keyword), wrapper -> wrapper
+                        .like(SysDictType::getDictCode, keyword)
+                        .or()
+                        .like(SysDictType::getDictName, keyword))
                 .orderByDesc(SysDictType::getCreatedAt);
         Page<SysDictType> page = page(new Page<>(pageNo, pageSize), query);
         return new PageResult<>(page.getTotal(), page.getRecords());
@@ -35,6 +43,14 @@ public class SysDictService extends ServiceImpl<SysDictTypeMapper, SysDictType> 
 
     public SysDictType createType(DictTypeRequest request) {
         SysDictType type = toType(request);
+        save(type);
+        return type;
+    }
+
+    public SysDictType createChildType(Long parentId, DictTypeRequest request) {
+        getRequiredType(parentId);
+        SysDictType type = toType(request);
+        type.setParentId(parentId);
         save(type);
         return type;
     }
@@ -58,6 +74,17 @@ public class SysDictService extends ServiceImpl<SysDictTypeMapper, SysDictType> 
                 .eq(dictTypeId != null, SysDictItem::getDictTypeId, dictTypeId)
                 .orderByAsc(SysDictItem::getSortNo)
                 .orderByAsc(SysDictItem::getId));
+    }
+
+    public List<SysDictItem> listItemsByTypeCode(String dictCode) {
+        SysDictType type = getOne(new LambdaQueryWrapper<SysDictType>()
+                .eq(SysDictType::getDictCode, dictCode), false);
+        if (type == null) {
+            return List.of();
+        }
+        return listItems(type.getId()).stream()
+                .filter(item -> item.getStatus() == null || item.getStatus() == 1)
+                .toList();
     }
 
     public SysDictItem createItem(DictItemRequest request) {

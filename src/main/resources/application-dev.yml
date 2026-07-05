@@ -20,6 +20,12 @@ spring:
           model: deepseek-chat
           temperature: 0.2
 
+smart-review:
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:${AI_API_KEY:}}
+    base-url: https://api.deepseek.com
+    model: deepseek-v4-pro
+
 minio:
   endpoint: http://localhost:19000
   access-key: minioadmin

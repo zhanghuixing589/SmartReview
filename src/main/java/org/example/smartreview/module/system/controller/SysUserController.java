@@ -55,6 +55,6 @@ public class SysUserController {
 
     @DeleteMapping("/{id}")
     public Result<Boolean> delete(@PathVariable Long id) {
-        return Result.success(userService.removeById(id));
+        return Result.success(userService.deleteUser(id));
     }
 }

@@ -47,6 +47,60 @@ class DatabaseMigrationScriptTests {
     }
 
     @Test
+    void projectRolePermissionMigrationSeedsThreeRoles() throws Exception {
+        var migration = new ClassPathResource("db/migration/V10__seed_project_roles_and_permissions.sql");
+
+        assertThat(migration.exists()).isTrue();
+
+        var sql = new String(migration.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+
+        assertThat(sql)
+                .contains("admin")
+                .contains("business_admin")
+                .contains("business_user")
+                .doesNotContain("knowledge_admin")
+                .doesNotContain("drawing_search_user")
+                .doesNotContain("document_reviewer")
+                .doesNotContain("rule_maintainer")
+                .doesNotContain("readonly_auditor")
+                .contains("drawingSearch")
+                .contains("documentReview")
+                .contains("knowledgeBase:items")
+                .contains("statistics:dict-rules")
+                .contains("audit:logs")
+                .contains("document:review:use")
+                .contains("drawing:search:use")
+                .contains("knowledge:item:manage")
+                .contains("rule:manage")
+                .contains("audit:view")
+                .contains("role_code IN ('admin')")
+                .contains("role_code IN ('business_admin')")
+                .contains("role_code IN ('business_user')");
+    }
+
+    @Test
+    void projectRoleConsolidationMigrationRetiresOldRoles() throws Exception {
+        var migration = new ClassPathResource("db/migration/V11__consolidate_project_roles_to_three.sql");
+
+        assertThat(migration.exists()).isTrue();
+
+        var sql = new String(migration.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+
+        assertThat(sql)
+                .contains("business_user")
+                .contains("UPDATE sys_user")
+                .contains("role_code IS NULL")
+                .contains("'user'")
+                .contains("drawing_search_user")
+                .contains("document_reviewer")
+                .contains("knowledge_admin")
+                .contains("rule_maintainer")
+                .contains("readonly_auditor")
+                .contains("DELETE FROM sys_role")
+                .contains("NOT IN ('admin', 'business_admin', 'business_user')");
+    }
+
+    @Test
     void indexesReferenceColumnsDeclaredInTheSameMigration() throws Exception {
         var migration = new ClassPathResource("db/migration/V1__init_schema.sql");
         var sql = new String(migration.getInputStream().readAllBytes(), StandardCharsets.UTF_8);

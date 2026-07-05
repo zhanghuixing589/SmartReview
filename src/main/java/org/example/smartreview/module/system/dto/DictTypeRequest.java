@@ -5,6 +5,8 @@ import lombok.Data;
 
 @Data
 public class DictTypeRequest {
+    private Long parentId;
+
     @NotBlank(message = "dictCode is required")
     private String dictCode;
 

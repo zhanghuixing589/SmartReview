@@ -30,15 +30,22 @@ public class SysDictController {
     @GetMapping("/types")
     public Result<PageResult<SysDictType>> listTypes(
             @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String dictCode,
+            @RequestParam(required = false) String dictName,
             @RequestParam(defaultValue = "1") long pageNo,
             @RequestParam(defaultValue = "10") long pageSize
     ) {
-        return Result.success(dictService.pageTypes(keyword, pageNo, pageSize));
+        return Result.success(dictService.pageTypes(keyword, dictCode, dictName, pageNo, pageSize));
     }
 
     @PostMapping("/types")
     public Result<SysDictType> createType(@Valid @RequestBody DictTypeRequest request) {
         return Result.success(dictService.createType(request));
+    }
+
+    @PostMapping("/types/{parentId}/children")
+    public Result<SysDictType> createChildType(@PathVariable Long parentId, @Valid @RequestBody DictTypeRequest request) {
+        return Result.success(dictService.createChildType(parentId, request));
     }
 
     @PutMapping("/types/{id}")
@@ -54,6 +61,11 @@ public class SysDictController {
     @GetMapping("/items")
     public Result<List<SysDictItem>> listItems(@RequestParam(required = false) Long dictTypeId) {
         return Result.success(dictService.listItems(dictTypeId));
+    }
+
+    @GetMapping("/items/by-type/{dictCode}")
+    public Result<List<SysDictItem>> listItemsByTypeCode(@PathVariable String dictCode) {
+        return Result.success(dictService.listItemsByTypeCode(dictCode));
     }
 
     @PostMapping("/items")

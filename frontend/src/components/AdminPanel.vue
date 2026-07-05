@@ -166,7 +166,23 @@
       <el-form-item label="用户名"><el-input v-model="userDialog.form.username" /></el-form-item>
       <el-form-item label="密码"><el-input v-model="userDialog.form.password" show-password type="password" /></el-form-item>
       <el-form-item label="姓名"><el-input v-model="userDialog.form.realName" /></el-form-item>
-      <el-form-item label="角色编码"><el-input v-model="userDialog.form.roleCode" /></el-form-item>
+      <el-form-item label="角色">
+        <el-select
+          v-model="userDialog.form.roleCode"
+          :loading="roleOptions.loading"
+          clearable
+          filterable
+          placeholder="请选择角色"
+          style="width: 100%"
+        >
+          <el-option
+            v-for="role in roleOptions.records"
+            :key="role.roleCode"
+            :label="role.roleName ? `${role.roleName}（${role.roleCode}）` : role.roleCode"
+            :value="role.roleCode"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="状态"><el-switch v-model="userDialog.enabled" /></el-form-item>
     </el-form>
     <template #footer>
@@ -257,6 +273,7 @@ const currentModule = computed(() => navItems.find((item) => item.key === active
 
 const users = reactive({ loading: false, keyword: '', pageNo: 1, pageSize: 10, total: 0, records: [] })
 const roles = reactive({ loading: false, keyword: '', pageNo: 1, pageSize: 10, total: 0, records: [] })
+const roleOptions = reactive({ loading: false, loaded: false, records: [] })
 const menus = reactive({ loading: false, records: [] })
 const dicts = reactive({ loading: false, keyword: '', pageNo: 1, pageSize: 10, total: 0, types: [] })
 const dictItems = reactive({ loading: false, records: [] })
@@ -347,10 +364,25 @@ function selectDictType(row) {
   loadDictItems()
 }
 
-function openUserDialog(row) {
+async function openUserDialog(row) {
+  await ensureRoleOptions()
   userDialog.form = row ? { ...row, password: '' } : blankUser()
   userDialog.enabled = userDialog.form.status !== 0
   userDialog.visible = true
+}
+
+async function ensureRoleOptions() {
+  if (roleOptions.loaded || roleOptions.loading) return
+  roleOptions.loading = true
+  try {
+    const response = await roleApi.list({ pageNo: 1, pageSize: 100 })
+    roleOptions.records = response.data?.records || []
+    roleOptions.loaded = true
+  } catch (error) {
+    ElMessage.error('加载角色列表失败')
+  } finally {
+    roleOptions.loading = false
+  }
 }
 
 async function saveUser() {
