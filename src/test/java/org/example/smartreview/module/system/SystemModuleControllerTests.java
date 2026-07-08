@@ -212,6 +212,38 @@ class SystemModuleControllerTests {
     }
 
     @Test
+    void authenticatedAdminCanReadAndAssignRoleMenus() throws Exception {
+        SysUser user = new SysUser();
+        user.setId(1L);
+        user.setUsername("admin");
+        user.setRoleCode("admin");
+        user.setStatus(1);
+        when(userService.getUserByUsername("admin")).thenReturn(user);
+        when(roleService.listRoleMenuIds(2L)).thenReturn(List.of(10L, 20L));
+        when(roleService.assignRoleMenus(eq(2L), eq(List.of(10L, 30L)))).thenReturn(true);
+
+        mockMvc.perform(get("/api/system/roles/2/menus")
+                        .header(HttpHeaders.AUTHORIZATION, bearerToken()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(200))
+                .andExpect(jsonPath("$.data[0]").value(10))
+                .andExpect(jsonPath("$.data[1]").value(20));
+
+        mockMvc.perform(put("/api/system/roles/2/menus")
+                        .header(HttpHeaders.AUTHORIZATION, bearerToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"menuIds":[10,30]}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(200))
+                .andExpect(jsonPath("$.data").value(true));
+
+        verify(roleService).listRoleMenuIds(2L);
+        verify(roleService).assignRoleMenus(2L, List.of(10L, 30L));
+    }
+
+    @Test
     void authenticatedUserCanQueryAndManageHierarchicalDictionaryTypes() throws Exception {
         SysUser user = new SysUser();
         user.setId(1L);

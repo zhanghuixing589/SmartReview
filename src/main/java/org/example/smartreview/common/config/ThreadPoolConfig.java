@@ -7,6 +7,9 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ThreadPoolExecutor;
 
+/**
+ * 中文注释：ThreadPoolConfig 属于全局配置模块，集中声明框架级 Bean 或安全策略，让业务模块复用统一基础设施。
+ */
 @Configuration
 public class ThreadPoolConfig {
 //    文档解析、AI审查、视频/文件处理这类耗时任务都可以丢线程池。

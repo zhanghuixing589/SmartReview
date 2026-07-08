@@ -5,6 +5,9 @@ import lombok.Data;
 
 import java.time.OffsetDateTime;
 
+/**
+ * 中文注释：FileResource 属于文件资源管理模块，映射数据库表字段，是服务层和 Mapper 之间传递持久化数据的核心模型。
+ */
 @Data
 @TableName("file_resource")
 public class FileResource {

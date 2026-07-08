@@ -6,6 +6,9 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
+/**
+ * 中文注释：Md5Utils 属于公共工具模块，提供可复用的无状态工具方法，避免业务代码重复实现底层细节。
+ */
 @Slf4j
 public class Md5Utils {
 //    文件去重，生成文件指纹

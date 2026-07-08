@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * 中文注释：Result 属于统一响应模块，封装统一响应码和响应体，减少控制层重复拼装返回值。
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

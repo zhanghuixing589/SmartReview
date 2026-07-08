@@ -14,6 +14,9 @@ import java.util.concurrent.TimeUnit;
  * 内存实现的 Token 黑名单
  * 仅用于开发测试环境，生产环境不推荐（重启后丢失）
  */
+/**
+ * 中文注释：MemoryTokenBlacklist 属于公共工具模块，提供可复用的无状态工具方法，避免业务代码重复实现底层细节。
+ */
 @Slf4j
 @Component
 public class MemoryTokenBlacklist implements TokenBlacklist {

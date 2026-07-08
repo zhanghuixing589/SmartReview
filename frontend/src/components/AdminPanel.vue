@@ -83,10 +83,11 @@
               <el-tag :type="row.status === 1 ? 'success' : 'info'">{{ row.status === 1 ? '启用' : '停用' }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="170" fixed="right">
+          <el-table-column label="操作" width="250" fixed="right">
             <template #default="{ row }">
               <span class="table-actions">
                 <el-button :icon="Edit" size="small" @click="openRoleDialog(row)" />
+                <el-button size="small" type="primary" @click="openMenuAssignDialog(row)">分配菜单</el-button>
                 <el-button :icon="Delete" size="small" type="danger" @click="removeRole(row)" />
               </span>
             </template>
@@ -203,6 +204,22 @@
     </template>
   </el-dialog>
 
+  <el-dialog v-model="menuAssignDialog.visible" :title="menuAssignDialogTitle" width="520px">
+    <el-tree
+      ref="menuAssignTreeRef"
+      :data="menuTree"
+      :props="menuTreeProps"
+      show-checkbox
+      node-key="id"
+      default-expand-all
+      class="menu-tree"
+    />
+    <template #footer>
+      <el-button @click="menuAssignDialog.visible = false">取消</el-button>
+      <el-button :loading="menuAssignDialog.saving" type="primary" @click="saveRoleMenus">保存</el-button>
+    </template>
+  </el-dialog>
+
   <el-dialog v-model="menuDialog.visible" :title="menuDialog.form.id ? '编辑菜单' : '新增菜单'" width="460px">
     <el-form :model="menuDialog.form" label-position="top">
       <el-form-item label="父级 ID"><el-input-number v-model="menuDialog.form.parentId" :min="0" style="width: 100%" /></el-form-item>
@@ -282,8 +299,16 @@ const selectedDictType = ref(null)
 const userDialog = reactive({ visible: false, saving: false, enabled: true, form: blankUser() })
 const roleDialog = reactive({ visible: false, saving: false, enabled: true, form: blankRole() })
 const menuDialog = reactive({ visible: false, saving: false, form: blankMenu() })
+const menuAssignDialog = reactive({ visible: false, loading: false, saving: false, role: null })
+const menuAssignTreeRef = ref(null)
 const dictTypeDialog = reactive({ visible: false, saving: false, enabled: true, form: blankDictType() })
 const dictItemDialog = reactive({ visible: false, saving: false, enabled: true, form: blankDictItem() })
+const menuTreeProps = { label: 'menuName', children: 'children' }
+const menuAssignDialogTitle = computed(() => {
+  const roleName = menuAssignDialog.role?.roleName || menuAssignDialog.role?.roleCode || ''
+  return roleName ? `分配菜单 - ${roleName}` : '分配菜单'
+})
+const menuTree = computed(() => buildMenuTree(menus.records))
 
 watch(activeModule, () => {
   loadActiveModule()
@@ -434,6 +459,44 @@ async function removeRole(row) {
   loadRoles()
 }
 
+async function openMenuAssignDialog(row) {
+  menuAssignDialog.role = row
+  menuAssignDialog.visible = true
+  menuAssignDialog.loading = true
+  try {
+    await ensureMenusLoaded()
+    const response = await roleApi.menuIds(row.id)
+    const checkedMenuIds = response.data || []
+    setTimeout(() => {
+      menuAssignTreeRef.value?.setCheckedKeys(checkedMenuIds)
+    }, 0)
+  } catch (error) {
+    ElMessage.error('加载角色菜单失败')
+  } finally {
+    menuAssignDialog.loading = false
+  }
+}
+
+async function ensureMenusLoaded() {
+  if (menus.records.length) return
+  await loadMenus()
+}
+
+async function saveRoleMenus() {
+  if (!menuAssignDialog.role) return
+  menuAssignDialog.saving = true
+  try {
+    const checkedKeys = menuAssignTreeRef.value?.getCheckedKeys(false) || []
+    const halfCheckedKeys = menuAssignTreeRef.value?.getHalfCheckedKeys() || []
+    const selectedMenuIds = Array.from(new Set([...checkedKeys, ...halfCheckedKeys]))
+    await roleApi.assignMenus(menuAssignDialog.role.id, selectedMenuIds)
+    menuAssignDialog.visible = false
+    ElMessage.success('菜单分配成功')
+  } finally {
+    menuAssignDialog.saving = false
+  }
+}
+
 function openMenuDialog(row) {
   menuDialog.form = row ? { ...row, parentId: row.parentId || 0 } : blankMenu()
   menuDialog.visible = true
@@ -538,6 +601,22 @@ function blankDictType() {
 
 function blankDictItem() {
   return { dictTypeId: null, itemCode: '', itemName: '', itemValue: '', sortNo: 0, status: 1, remark: '' }
+}
+
+function buildMenuTree(records) {
+  const nodeMap = new Map()
+  records.forEach((record) => {
+    nodeMap.set(record.id, { ...record, children: [] })
+  })
+  const roots = []
+  nodeMap.forEach((node) => {
+    if (node.parentId && nodeMap.has(node.parentId)) {
+      nodeMap.get(node.parentId).children.push(node)
+    } else {
+      roots.push(node)
+    }
+  })
+  return roots
 }
 </script>
 
@@ -645,6 +724,12 @@ function blankDictItem() {
   display: inline-flex;
   flex-wrap: nowrap;
   gap: 6px;
+}
+
+.menu-tree {
+  max-height: 420px;
+  overflow: auto;
+  padding: 4px 0;
 }
 
 @media (max-width: 860px) {

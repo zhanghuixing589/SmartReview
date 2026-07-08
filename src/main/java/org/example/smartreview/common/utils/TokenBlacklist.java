@@ -6,6 +6,9 @@ import java.util.Set;
  * Token 黑名单接口
  * 支持多种存储实现（Redis、内存、数据库等）
  */
+/**
+ * 中文注释：TokenBlacklist 属于公共工具模块，提供可复用的无状态工具方法，避免业务代码重复实现底层细节。
+ */
 public interface TokenBlacklist {
     /**
      * 将 Token 加入黑名单

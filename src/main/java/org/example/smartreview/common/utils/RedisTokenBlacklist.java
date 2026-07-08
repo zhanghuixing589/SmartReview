@@ -13,6 +13,9 @@ import java.util.concurrent.TimeUnit;
  * Redis 实现的 Token 黑名单
  *
  */
+/**
+ * 中文注释：RedisTokenBlacklist 属于公共工具模块，提供可复用的无状态工具方法，避免业务代码重复实现底层细节。
+ */
 @Slf4j
 @Component
 @Primary

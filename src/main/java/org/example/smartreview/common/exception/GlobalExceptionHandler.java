@@ -12,6 +12,9 @@ import org.springframework.validation.BindException;
 
 import javax.validation.ConstraintViolationException;
 
+/**
+ * 中文注释：GlobalExceptionHandler 属于异常处理模块，封装业务异常和全局异常转换，保证接口错误结构一致。
+ */
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {

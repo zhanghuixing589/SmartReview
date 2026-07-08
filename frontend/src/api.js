@@ -100,6 +100,12 @@ export const roleApi = {
   update(id, data) {
     return http.put(`/system/roles/${id}`, data)
   },
+  menuIds(id) {
+    return http.get(`/system/roles/${id}/menus`)
+  },
+  assignMenus(id, menuIds) {
+    return http.put(`/system/roles/${id}/menus`, { menuIds })
+  },
   remove(id) {
     return http.delete(`/system/roles/${id}`)
   }

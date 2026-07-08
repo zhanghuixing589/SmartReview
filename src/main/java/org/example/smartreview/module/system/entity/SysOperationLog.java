@@ -5,6 +5,9 @@ import lombok.Data;
 
 import java.time.OffsetDateTime;
 
+/**
+ * 中文注释：SysOperationLog 属于系统管理与权限模块，映射数据库表字段，是服务层和 Mapper 之间传递持久化数据的核心模型。
+ */
 @Data
 @TableName("sys_operation_log")
 public class SysOperationLog {

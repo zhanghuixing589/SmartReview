@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- 中文注释：SystemUsageRecordMapper Mapper XML 维护统计或公共数据访问相关的 SQL 映射，复杂查询和字段映射在这里集中声明。 -->
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">

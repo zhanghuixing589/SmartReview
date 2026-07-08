@@ -3,6 +3,9 @@ package org.example.smartreview.common.result;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+/**
+ * 中文注释：ResultCode 属于统一响应模块，封装统一响应码和响应体，减少控制层重复拼装返回值。
+ */
 @Getter
 @AllArgsConstructor
 public enum ResultCode {

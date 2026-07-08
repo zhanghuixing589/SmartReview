@@ -11,6 +11,9 @@ import java.util.UUID;
  * @author SmartReview Team
  * @version 1.0
  */
+/**
+ * 中文注释：FileUtils 属于公共工具模块，提供可复用的无状态工具方法，避免业务代码重复实现底层细节。
+ */
 public class FileUtils {
 
     // ==================== 常量定义 ====================

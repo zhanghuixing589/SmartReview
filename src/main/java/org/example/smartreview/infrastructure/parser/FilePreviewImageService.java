@@ -16,6 +16,9 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 import org.example.smartreview.common.utils.FileUtils;
 import org.springframework.stereotype.Service;
 
+/**
+ * 中文注释：FilePreviewImageService 属于文档解析基础设施模块，封装外部基础设施或底层能力，业务模块通过它获得存储、解析或向量能力。
+ */
 @Service
 public class FilePreviewImageService {
 

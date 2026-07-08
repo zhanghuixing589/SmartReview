@@ -7,6 +7,9 @@ import java.sql.SQLException;
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
 
+/**
+ * 中文注释：JsonbStringTypeHandler 属于MyBatis 类型处理模块，作为后端应用的一部分，提供本模块的基础类型或启动入口。
+ */
 public class JsonbStringTypeHandler extends BaseTypeHandler<String> {
 
     @Override
